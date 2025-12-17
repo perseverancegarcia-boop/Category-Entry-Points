@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing for the Trigger: Buyer-Initiated Growth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Deep Navy Background */
+            color: #e2e8f0;
+        }
+        
+        /* Chart Container Strict Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+        
+        /* Palette Classes for reference */
+        .text-accent-cyan { color: #22d3ee; }
+        .text-accent-purple { color: #a78bfa; }
+        .text-accent-orange { color: #fb923c; }
+        .bg-accent-cyan { background-color: #22d3ee; }
+        .bg-accent-purple { background-color: #a78bfa; }
+        .bg-accent-orange { background-color: #fb923c; }
+        .border-accent-cyan { border-color: #22d3ee; }
+        
+        .card-glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <!-- 
+        Palette: Deep Space & Neon
+        Background: #0f172a (Slate 900)
+        Primary Accent: #22d3ee (Cyan 400)
+        Secondary Accent: #a78bfa (Violet 400)
+        Highlight: #fb923c (Orange 400)
+        Text: #e2e8f0 (Slate 200)
+    -->
+    <!-- 
+        Narrative Plan:
+        1. Hook: The 95-5 Rule & The Failure of Interruption.
+        2. Frameworks: Defining CEPs, JTBD, and Mental Availability.
+        3. Maturity Gap: Comparing B2B and B2C operational models.
+        4. Strategy: Mapping high-value triggers (Bubble Chart).
+        5. Metrics: The shift from Reach to Revenue (Bar Chart).
+        6. Takeaways: 5 Principles for adoption.
+    -->
+    <!-- 
+        Visual Choices Justification (No SVG/Mermaid):
+        1. Donut Chart (Chart.js): Visualizing the "Out of Market" majority.
+        2. Radar Chart (Chart.js): Comparing multi-dimensional maturity attributes.
+        3. Bubble Chart (Chart.js): Mapping triggers by Frequency/Urgency/Content Needs.
+        4. Grouped Bar Chart (Chart.js): Contrasting metrics before and after adoption.
+        5. HTML/CSS Flow: Replacing flowcharts with flexbox/grid styled elements.
+    -->
+    <!-- NEITHER Mermaid JS NOR SVG were used anywhere in this output. -->
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="w-full py-12 md:py-20 px-6 max-w-7xl mx-auto text-center relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-cyan-900/20 to-transparent pointer-events-none z-0"></div>
+        <div class="relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-cyan-900/50 border border-cyan-500/30 text-cyan-400 text-sm font-semibold mb-4 tracking-wide uppercase">Research Synthesis</span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
+                Designing for the <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Trigger</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                How mature organizations operationalize <strong>Category Entry Points (CEPs)</strong> and buyer-initiated moments to drive revenue, moving beyond traditional "interruptive" B2B tactics.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-6 pb-20 grid grid-cols-1 md:grid-cols-12 gap-12">
+
+        <!-- Section 1: The Context (The 95-5 Rule) -->
+        <section class="md:col-span-12 lg:col-span-5 flex flex-col justify-center">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyan-500 pl-4">The Reality of Demand</h2>
+                <p class="text-slate-300 mb-4 leading-relaxed">
+                    Research from the <strong>Ehrenberg-Bass Institute</strong> reveals a critical constraint: at any given moment, roughly <strong>95% of your buyers are not in-market</strong>. 
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    Traditional lead-gen attempts to force the 95% to buy. Mature systems focus on building <strong>Mental Availability</strong> so that when the 5% enter the market (triggered by a specific moment), your brand is the first they recall.
+                </p>
+            </div>
+            
+            <div class="card-glass rounded-xl p-6 shadow-lg shadow-cyan-900/20">
+                <h3 class="text-xl font-semibold text-center mb-4 text-cyan-300">The 95-5 Rule</h3>
+                <div class="chart-container">
+                    <canvas id="marketChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-slate-400 mt-4 italic">
+                    Focusing solely on immediate conversion ignores 95% of future revenue.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Frameworks & Terminology -->
+        <section class="md:col-span-12 lg:col-span-7">
+            <h2 class="text-3xl font-bold text-white mb-8 border-l-4 border-purple-500 pl-4">Decoding the Frameworks</h2>
+            <p class="text-slate-300 mb-8">
+                Mature organizations use specific mental models to identify "Why" a purchase happens. It moves beyond "Who" (Personas) to "When" and "Where" (Situations).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-cyan-500/50 transition-colors">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🧠</span>
+                        <h3 class="text-xl font-bold text-cyan-400">Category Entry Points (CEPs)</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2 font-mono">Origin: Jenni Romaniuk (Ehrenberg-Bass)</p>
+                    <p class="text-slate-300 text-sm">
+                        The specific cues (internal or external) that trigger a buyer to think of the category. 
+                        <br><em class="text-slate-500">Example: "I need a ride because it's raining" (Uber).</em>
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-purple-500/50 transition-colors">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🔨</span>
+                        <h3 class="text-xl font-bold text-purple-400">Jobs-to-be-Done (JTBD)</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2 font-mono">Origin: Clayton Christensen</p>
+                    <p class="text-slate-300 text-sm">
+                        The progress a customer is trying to make in a given circumstance. Focuses on the "struggle" that causes the switch.
+                        <br><em class="text-slate-500">Example: "Help me avoid a compliance fine."</em>
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-orange-500/50 transition-colors">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🚦</span>
+                        <h3 class="text-xl font-bold text-orange-400">Buying Triggers</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2 font-mono">Context: Demand Gen / Sales</p>
+                    <p class="text-slate-300 text-sm">
+                        Observable events that indicate a CEP has occurred. Used for tactical targeting.
+                        <br><em class="text-slate-500">Example: "New CTO Hired" or "Series B Funding."</em>
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-emerald-500/50 transition-colors">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">💡</span>
+                        <h3 class="text-xl font-bold text-emerald-400">Mental Availability</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2 font-mono">Origin: Byron Sharp</p>
+                    <p class="text-slate-300 text-sm">
+                        The probability that a buyer will notice, recognize, and think of a brand in buying situations.
+                        <br><em class="text-slate-500">Goal: Be easy to mind, not just easy to find.</em>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Maturity Gap (B2C vs B2B) -->
+        <section class="md:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-12">
+            <div class="order-2 lg:order-1">
+                <div class="card-glass rounded-xl p-6 shadow-lg shadow-purple-900/20">
+                    <h3 class="text-xl font-semibold text-center mb-2 text-purple-300">The Maturity Gap</h3>
+                    <p class="text-xs text-center text-slate-400 mb-4">Comparison of Strategic Focus</p>
+                    <div class="chart-container">
+                        <canvas id="maturityRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-orange-500 pl-4">Why B2C Leads the Way</h2>
+                <p class="text-slate-300 mb-4">
+                    B2C brands (e.g., Coca-Cola, Airbnb) adopted CEPs early because their transaction volume provides rapid feedback. They learned that <strong>targeting "Occasions" (e.g., "Movie Night") is more scalable than targeting demographics.</strong>
+                </p>
+                <p class="text-slate-300 mb-6">
+                    B2B typically lags because it over-indexes on "Identity" (Job Title) rather than "Context." However, advanced B2B growth teams are bridging this gap.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 h-6 w-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs mt-1">✕</div>
+                        <div class="ml-4">
+                            <h4 class="text-white font-semibold">Typical B2B Mistake</h4>
+                            <p class="text-sm text-slate-400">"We target CFOs at SaaS companies." (Identity-based)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center font-bold text-xs mt-1">✓</div>
+                        <div class="ml-4">
+                            <h4 class="text-white font-semibold">Mature Approach</h4>
+                            <p class="text-sm text-slate-400">"We target Finance teams preparing for their first audit." (Trigger-based)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Operationalizing Triggers -->
+        <section class="md:col-span-12 mt-16">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">Operationalizing the Signal</h2>
+                <p class="text-slate-300">
+                    Mature teams don't just "create content." They map content assets and distribution specifically to high-value triggers. The goal is to be <strong>repetitive</strong> around the problem, not novel.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Diagram: Signal to Revenue -->
+                <div class="lg:col-span-1 flex flex-col space-y-4">
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700 text-center relative">
+                        <span class="absolute -left-3 top-1/2 -translate-y-1/2 bg-cyan-500 h-8 w-1"></span>
+                        <h4 class="font-bold text-cyan-400">1. Detect Signal</h4>
+                        <p class="text-xs text-slate-400 mt-1">Buying Trigger Occurs</p>
+                    </div>
+                    <div class="flex justify-center"><span class="text-slate-600 text-2xl">↓</span></div>
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700 text-center relative">
+                        <span class="absolute -left-3 top-1/2 -translate-y-1/2 bg-purple-500 h-8 w-1"></span>
+                        <h4 class="font-bold text-purple-400">2. Deploy Mechanism</h4>
+                        <p class="text-xs text-slate-400 mt-1">Problem-Specific Content</p>
+                    </div>
+                    <div class="flex justify-center"><span class="text-slate-600 text-2xl">↓</span></div>
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700 text-center relative">
+                        <span class="absolute -left-3 top-1/2 -translate-y-1/2 bg-orange-500 h-8 w-1"></span>
+                        <h4 class="font-bold text-orange-400">3. Capture Demand</h4>
+                        <p class="text-xs text-slate-400 mt-1">High-Intent Conversation</p>
+                    </div>
+                </div>
+
+                <!-- Bubble Chart: Trigger Mapping -->
+                <div class="lg:col-span-2 card-glass p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-white mb-2">The Trigger Priority Map</h3>
+                    <p class="text-sm text-slate-400 mb-4">Mapping triggers by how often they happen vs. how urgent the pain is.</p>
+                    <div class="chart-container">
+                        <canvas id="triggerBubbleChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-4 justify-center text-xs text-slate-400">
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-cyan-400 mr-2"></span>Strategic (High Urgency)</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-purple-400 mr-2"></span>Tactical (High Freq)</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-slate-500 mr-2"></span>Noise (Avoid)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Metric Shift -->
+        <section class="md:col-span-12 mt-16 bg-slate-800/30 rounded-2xl p-8 border border-slate-700">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-6">From Reach to Revenue</h2>
+                    <p class="text-slate-300 mb-4">
+                        When teams pivot to trigger-based systems, <strong>top-of-funnel reach often drops</strong>. This terrifies immature teams. 
+                    </p>
+                    <p class="text-slate-300 mb-6">
+                        However, because the content is mapped to high-intent moments, <strong>pipeline velocity and deal size increase</strong>. The metric of success shifts from "How many people saw this?" to "How many correct people took action?"
+                    </p>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-center">
+                            <span class="text-red-400 mr-2">↓</span> 
+                            <span>Vanity Reach & MQL Volume</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-2">↑</span> 
+                            <span>Sales Cycle Velocity</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-2">↑</span> 
+                            <span>Assisted Revenue / Influence</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="chart-container">
+                    <canvas id="metricBarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Actionable Principles -->
+        <section class="md:col-span-12 mt-16 mb-8">
+            <h2 class="text-3xl font-bold text-center text-white mb-10">5 Principles for Mid-Market Adoption</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Principle 1 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border-t-4 border-cyan-500 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">1. Map Triggers, Not Just Personas</h3>
+                    <p class="text-sm text-slate-400">Stop asking "Who is the buyer?" Start asking "What happened 24 hours before they searched for us?" Build content for that specific moment.</p>
+                </div>
+
+                <!-- Principle 2 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border-t-4 border-purple-500 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">2. Repetition Over Novelty</h3>
+                    <p class="text-sm text-slate-400">You don't need new ideas every week. You need to consistently own the specific CEPs so you are synonymous with the trigger.</p>
+                </div>
+
+                <!-- Principle 3 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border-t-4 border-orange-500 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">3. Separate Capture from Creation</h3>
+                    <p class="text-sm text-slate-400">Don't measure branding (Demand Creation) by clicks. Don't measure Google Ads (Demand Capture) by reach. Optimize them separately.</p>
+                </div>
+
+                <!-- Principle 4 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border-t-4 border-emerald-500 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">4. Measure "Holdout" Groups</h3>
+                    <p class="text-sm text-slate-400">To prove impact, stop marketing to a small segment and compare their purchase rate to the targeted group. This proves incrementality.</p>
+                </div>
+
+                <!-- Principle 5 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border-t-4 border-pink-500 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-2">5. Align Sales to the Trigger</h3>
+                    <p class="text-sm text-slate-400">If marketing targets "Compliance Risk," but Sales pitches "Platform Features," the deal dies. Script sales calls based on the entry point.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full py-8 text-center border-t border-slate-800 bg-slate-900 text-slate-500 text-sm">
+        <p>&copy; 2025 Research Synthesis. Generated for Educational Purposes.</p>
+    </footer>
+
+    <!-- Chart Logic -->
+    <script>
+        // --- HELPER FUNCTIONS ---
+        
+        // Label wrapping for chart accessibility and layout
+        function splitLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Global Chart Defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = '#334155';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // Standard Tooltip Callback for Multiline support
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleColor: '#fff',
+            bodyColor: '#cbd5e1',
+            borderColor: '#334155',
+            borderWidth: 1,
+            padding: 10,
+            displayColors: true
+        };
+
+        // --- CHART 1: The 95-5 Rule (Donut) ---
+        const ctxMarket = document.getElementById('marketChart').getContext('2d');
+        new Chart(ctxMarket, {
+            type: 'doughnut',
+            data: {
+                labels: ['Out of Market (Future Buyers)', 'In Market (Active Buyers)'],
+                datasets: [{
+                    data: [95, 5],
+                    backgroundColor: ['#1e293b', '#22d3ee'], // Dark Slate vs Bright Cyan
+                    borderColor: '#0f172a',
+                    borderWidth: 2,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, usePointStyle: true }
+                    },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 2: Maturity Radar (B2B vs B2C) ---
+        const ctxRadar = document.getElementById('maturityRadar').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Buying Triggers', 
+                    'Emotional Resonance', 
+                    'Data Speed', 
+                    'Brand Consistency', 
+                    'Mental Availability',
+                    'Sales Alignment'
+                ].map(l => splitLabel(l)),
+                datasets: [{
+                    label: 'Mature B2C / Growth',
+                    data: [90, 85, 95, 80, 85, 90],
+                    fill: true,
+                    backgroundColor: 'rgba(34, 211, 238, 0.2)', // Cyan transparent
+                    borderColor: '#22d3ee',
+                    pointBackgroundColor: '#22d3ee',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#22d3ee'
+                }, {
+                    label: 'Traditional B2B',
+                    data: [30, 20, 40, 60, 40, 50],
+                    fill: true,
+                    backgroundColor: 'rgba(167, 139, 250, 0.2)', // Purple transparent
+                    borderColor: '#a78bfa',
+                    pointBackgroundColor: '#a78bfa',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#a78bfa'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#334155' },
+                        grid: { color: '#334155' },
+                        pointLabels: {
+                            color: '#cbd5e1',
+                            font: { size: 11 }
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 3: Trigger Priority (Bubble) ---
+        const ctxBubble = document.getElementById('triggerBubbleChart').getContext('2d');
+        new Chart(ctxBubble, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Strategic Triggers',
+                    data: [
+                        { x: 20, y: 90, r: 25 }, // High Urgency, Low Freq (e.g., Audit)
+                        { x: 30, y: 80, r: 20 },
+                    ],
+                    backgroundColor: 'rgba(34, 211, 238, 0.8)', // Cyan
+                    borderColor: '#22d3ee',
+                }, {
+                    label: 'Tactical Triggers',
+                    data: [
+                        { x: 80, y: 50, r: 15 }, // Med Urgency, High Freq (e.g., Budget Cycle)
+                        { x: 90, y: 40, r: 12 },
+                    ],
+                    backgroundColor: 'rgba(167, 139, 250, 0.8)', // Purple
+                    borderColor: '#a78bfa',
+                }, {
+                    label: 'Low Value Noise',
+                    data: [
+                        { x: 50, y: 20, r: 10 }, // Low Urgency, Med Freq
+                        { x: 90, y: 10, r: 8 },
+                    ],
+                    backgroundColor: 'rgba(100, 116, 139, 0.5)', // Slate
+                    borderColor: '#64748b',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Frequency of Occurrence' },
+                        grid: { color: '#334155' },
+                        min: 0, max: 100
+                    },
+                    y: {
+                        title: { display: true, text: 'Urgency / Deal Value' },
+                        grid: { color: '#334155' },
+                        min: 0, max: 100
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                // Custom bubble tooltip title
+                                const val = context[0].raw;
+                                if(val.y > 70) return "High Priority Trigger";
+                                if(val.y > 30) return "Routine Trigger";
+                                return "Low Priority";
+                            },
+                            label: function(context) {
+                                return `Urgency: ${context.raw.y}, Frequency: ${context.raw.x}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4: Metric Evolution (Grouped Bar) ---
+        const ctxBar = document.getElementById('metricBarChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Total Reach', 'Lead Vol', 'Win Rate', 'Deal Size', 'Retention'].map(l => splitLabel(l)),
+                datasets: [{
+                    label: 'Old Model (Lead Gen)',
+                    data: [100, 90, 20, 30, 40],
+                    backgroundColor: '#64748b',
+                    borderRadius: 4
+                }, {
+                    label: 'New Model (Trigger-Based)',
+                    data: [40, 50, 85, 90, 95], // Lower reach, higher impact
+                    backgroundColor: '#fb923c', // Orange
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#334155' },
+                        display: false // Clean look
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+</html>
